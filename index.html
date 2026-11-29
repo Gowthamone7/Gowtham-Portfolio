@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gowtham KC · Java Backend Developer · Bengaluru</title>
+<meta name="description" content="Gowtham KC, final-year CSE student at REVA University. Java, Spring Boot, REST APIs and AI tools. Seeking SDE and backend roles.">
+<meta property="og:title" content="Gowtham KC · Java Backend Developer">
+<meta property="og:description" content="Spring Boot APIs, RAG pipelines and test automation. Seven projects, linked to code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4d6;--ink:#161616;--card:#fff;--pink:#ff6bb5;--yellow:#ffd23f;--blue:#5ac8fa;--green:#7ae582;--shadow:#161616;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141f;--ink:#f6f1e7;--card:#241f31;--shadow:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17141f;--ink:#f6f1e7;--card:#241f31;--shadow:#000;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;overflow-x:hidden;background-image:radial-gradient(var(--ink) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.93;z-index:-1}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none}
+.nav-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;border:3px solid var(--ink);background:var(--yellow);color:#161616;padding:10px 18px;border-radius:999px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:7px 7px 0 var(--shadow)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.pink{background:var(--pink)}
+.hero{position:relative;padding:50px 0 70px;min-height:70vh}
+.hi{display:inline-block;background:var(--green);color:#161616;border:3px solid var(--ink);padding:6px 14px;border-radius:999px;font-weight:800;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--shadow)}
+.wave{display:inline-block;animation:wave 1.6s infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+h1{font-size:clamp(2.2rem,7vw,4.6rem);max-width:760px;line-height:1;margin:22px 0;font-weight:800;letter-spacing:-.03em}
+h1 mark{background:var(--pink);color:#161616;padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--shadow)}
+h1 .spin{display:inline-block;transition:transform .6s}
+h1 .spin:hover{transform:rotate(360deg) scale(1.2)}
+.lead{font-size:1.25rem;max-width:560px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.sticker{position:absolute;user-select:none;touch-action:none;cursor:grab;font-size:2.6rem;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:8px 14px;box-shadow:4px 4px 0 var(--shadow);z-index:5}
+.sticker:active{cursor:grabbing}
+.hint{font-family:"JetBrains Mono",monospace;font-size:.8rem;opacity:.7;margin-top:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;max-width:700px}
+.facts span{border:3px solid var(--ink);background:var(--card);padding:6px 14px;border-radius:999px;font-weight:800;font-size:.95rem;box-shadow:3px 3px 0 var(--shadow)}
+.marquee{border-block:3px solid var(--ink);background:var(--blue);color:#161616;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:20px -20px;font-weight:800;font-size:1.4rem}
+.marquee div{display:inline-block;padding:12px 0;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:60px 0}
+h2{font-size:clamp(2rem,6vw,3.6rem);margin:0 0 28px;letter-spacing:-.02em}
+h2 span{background:var(--yellow);color:#161616;padding:0 .2em;border-radius:.2em;box-shadow:4px 4px 0 var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px;box-shadow:7px 7px 0 var(--shadow);transition:transform .2s,box-shadow .2s;will-change:transform}
+.card:hover{box-shadow:12px 12px 0 var(--shadow)}
+.thumb{height:170px;overflow:hidden;border:3px solid var(--ink);border-radius:14px;margin-bottom:16px;display:grid;place-items:center;font-size:3.2rem}
+.card h3{margin:0 0 8px;font-size:1.5rem}
+.card p{margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.78rem;border:2px solid var(--ink);padding:3px 10px;border-radius:999px}
+.st{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:800;border:2px solid var(--ink);padding:3px 10px;border-radius:999px;background:var(--green);color:#161616}
+.st.team{background:var(--blue)}.st.solo{background:var(--yellow)}.st.gh{background:var(--card);color:var(--ink)}
+.rotator{font-size:1.15rem;margin:14px 0 0;font-weight:800}
+.thumb.code{display:block;background:#0f0d14;color:#7ae582;font-family:"JetBrains Mono",monospace;font-size:.68rem;line-height:1.5;text-align:left;padding:12px 14px;white-space:pre;margin:0 0 16px}
+.thumb.code i{color:#ffd23f;font-style:normal}
+.me{position:relative;width:180px;height:180px;margin:0 0 26px 6px}
+.me img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--shadow);transform:rotate(-4deg);transition:transform .3s;background:var(--yellow)}
+.me img:hover{transform:rotate(3deg) scale(1.05)}
+.me b{position:absolute;right:-26px;bottom:6px;background:var(--yellow);color:#161616;border:3px solid var(--ink);border-radius:999px;padding:4px 12px;transform:rotate(8deg);box-shadow:3px 3px 0 var(--shadow)}
+#rot{transition:opacity .3s;display:inline-block;background:var(--yellow);color:#161616;padding:0 .4em;border-radius:.3em}
+.tabbar{display:none}
+@media(max-width:759px){.tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--shadow);justify-content:space-around;padding:6px}.tabbar a{text-decoration:none;display:flex;flex-direction:column;align-items:center;font-size:1.2rem;font-weight:800}.tabbar span{font-size:.65rem}body{padding-bottom:84px}}
+.about{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:760px){.about{grid-template-columns:1.2fr 1fr}}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills .tag{font-size:.95rem;background:var(--card);padding:6px 14px;box-shadow:3px 3px 0 var(--shadow);transition:transform .15s}
+.skills .tag:hover{transform:translateY(-4px) rotate(-4deg);background:var(--green);color:#161616}
+.term{background:#0f0d14;color:#7ae582;border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--shadow);font-family:"JetBrains Mono",monospace;font-size:.9rem;overflow:hidden}
+.term-bar{background:#2b2638;padding:10px 14px;display:flex;gap:8px;align-items:center;color:#cfc8e0}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.term-body{padding:14px;height:220px;overflow-y:auto;white-space:pre-wrap}
+.term-in{display:flex;gap:8px;padding:0 14px 14px}
+.term-in input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;min-width:0}
+.contact{text-align:center}
+.big{font-size:clamp(1.6rem,5vw,3rem);font-weight:800;word-break:break-word}
+footer{text-align:center;padding:30px 0 50px;font-family:"JetBrains Mono",monospace;font-size:.85rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;border:3px solid var(--ink);background:var(--pink);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-100px,-100px);transition:width .15s,height .15s,background .15s;mix-blend-mode:normal}
+#cur.big{width:54px;height:54px;background:var(--yellow);opacity:.7}
+@media(hover:none){#cur{display:none}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+#hero3d{position:absolute;right:0;top:0;width:min(46%,460px);height:100%;pointer-events:none;z-index:1}
+.hero>:not(.sticker):not(canvas):not(.desk){position:relative;z-index:2}
+.desk{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:18px;box-shadow:7px 7px 0 var(--shadow);max-width:430px;position:relative;z-index:2}
+.desk h4{grid-column:1/-1;margin:0;font-family:"JetBrains Mono",monospace;font-size:.8rem;opacity:.75;font-weight:500}
+.obj{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:3px solid var(--ink);border-radius:18px;text-decoration:none;font:inherit;font-weight:800;font-size:.85rem;color:#161616;box-shadow:3px 3px 0 var(--shadow);transition:transform .2s,box-shadow .2s;text-align:center;cursor:pointer}
+.obj b{font-size:2.2rem;line-height:1}
+.obj:nth-of-type(odd){transform:rotate(-3deg)}.obj:nth-of-type(even){transform:rotate(2.5deg)}
+.obj:hover,.obj:focus-visible{transform:translateY(-8px) rotate(4deg) scale(1.06);box-shadow:6px 10px 0 var(--shadow)}
+@media(min-width:900px){.hero .desk{position:absolute;right:0;top:40px;width:400px;margin:0}.hero h1,.hero .lead,.facts{max-width:500px}.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}}
+@media(max-width:759px){#hero3d{width:75%;opacity:.35}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div class="tabbar" role="navigation" aria-label="Quick navigation"><a href="#top">🏠<span>Home</span></a><a href="#work">💻<span>Work</span></a><a href="#education">🎓<span>Edu</span></a><a href="#about">🙋<span>About</span></a><a href="#contact">📬<span>Contact</span></a></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">&lt;gowtham/&gt;</a>
+    <div class="nav-r">
+      <a class="btn" href="#work">Work</a>
+      <a class="btn" href="#about">About</a>
+      <a class="btn" href="https://drive.google.com/file/d/1TJNplVyf4hPxaVFQv6i1tVDL4P2PYJsg/view" target="_blank" rel="noopener noreferrer">Resume ↓</a>
+      <a class="btn pink" href="#contact">Hire me</a>
+      <button class="btn" id="theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <span class="hi"><span class="wave">👋</span> Hey, I’m Gowtham KC</span>
+    <h1>Java backend dev building <mark>scalable</mark> APIs &amp; <span class="spin">✨</span> AI tools.</h1>
+    <p class="lead">Final-year CSE student at REVA University, graduating May 2027. I’m seeking SDE, backend and QA-automation roles, and I build Spring Boot APIs, RAG pipelines and test automation.</p>
+    <div class="cta">
+      <a class="btn pink" href="#work">See my work ↓</a>
+      <a class="btn" href="#terminal">Try the terminal</a>
+      <a class="btn" href="https://drive.google.com/file/d/1TJNplVyf4hPxaVFQv6i1tVDL4P2PYJsg/view" target="_blank" rel="noopener noreferrer">Download resume ↓</a>
+    </div>
+    <p class="rotator">Right now I’m <b id="rot">building Spring Boot APIs</b></p>
+    <div class="facts"><span>📍 Bengaluru</span><span>🎓 REVA Univ · May 2027</span><span>⭐ CGPA 7.5</span><span>🏆 2 hackathons</span><span>💼 Open to work</span></div>
+    <p class="hint">psst… click the things on my desk →</p>
+    <div class="desk" role="navigation" aria-label="My desk">
+      <h4>~/my-desk  (click stuff)</h4>
+      <a class="obj" href="#work" style="background:var(--pink)"><b>💻</b>Projects</a>
+      <a class="obj" href="#education" style="background:var(--green)"><b>🎓</b>Education</a>
+      <a class="obj" href="#about" style="background:var(--yellow)"><b>📸</b>About me</a>
+      <a class="obj" href="#contact" style="background:var(--blue)"><b>📱</b>Contact</a>
+      <a class="obj" href="https://drive.google.com/file/d/1TJNplVyf4hPxaVFQv6i1tVDL4P2PYJsg/view" target="_blank" rel="noopener noreferrer" style="background:var(--yellow)"><b>📄</b>Resume</a>
+      <button type="button" class="obj" style="background:var(--pink)" onclick="var s=this.querySelector('i');s.textContent=(+s.textContent+1)"><b>☕</b><span><i>0</i> cups</span></button>
+    </div>
+  </header>
+</div>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<div class="wrap">
+  <section id="work">
+    <h2 class="reveal"><span>Stuff I made</span></h2>
+    <div class="grid">
+      <article class="card reveal tilt">
+        <div class="thumb" style="padding:0"><img src="images/aegis-shot.jpg" alt="Aegis operations dashboard showing the five-agent pipeline" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <h3><a href="https://github.com/Gowthamone7/Aegis" target="_blank" rel="noopener noreferrer">Aegis ↗</a></h3>
+        <p>An AI helper that works out why a build failed, checks the runbook, and waits for a human to approve before opening a fix.</p>
+        <div class="tags"><span class="st gh">💻 On GitHub</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Agentic AI</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <div class="thumb" style="padding:0"><img src="images/traffic-shot.jpg" alt="Smart Traffic Prediction System home page" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <h3><a href="https://github.com/Gowthamone7/Traffic-Prediction-System" target="_blank" rel="noopener noreferrer">Traffic Prediction System ↗</a></h3>
+        <p>Predicts urban traffic congestion from GPS data by time of day and route, using PySpark and machine learning.</p>
+        <div class="tags"><span class="st solo">🧍 Solo</span><span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <div class="thumb" style="padding:0"><img src="images/clinic-shot.jpg" alt="Mohan Skin and Hair Clinic website home page" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <h3><a href="https://mohan-skin-hair-clinic.ai.studio" target="_blank" rel="noopener noreferrer">Skin &amp; Hair Clinic ↗</a></h3>
+        <p>A clinic website where patients can book appointments online. <a href="https://github.com/Gowthamone7/Hair-Skin-Clinic-Booking" target="_blank" rel="noopener noreferrer">Code</a></p>
+        <div class="tags"><span class="st">🟢 Live demo</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">Supabase</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <div class="thumb code" role="img" aria-label="Illustrative RAG request flow"><i>POST</i> /api/ask
+{ "question": "..." }
+  ↓ retrieve top-k chunks
+  ↓ augment the prompt
+  ↓ LLM answer   (RAG)</div>
+        <h3><a href="https://github.com/Gowthamone7/DevGO" target="_blank" rel="noopener noreferrer">DevGO ↗</a></h3>
+        <p>A Spring Boot app that adds AI answers (RAG) to a developer workflow.</p>
+        <div class="tags"><span class="st gh">💻 On GitHub</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">RAG</span><span class="tag">GenAI</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <div class="thumb" style="padding:0"><img src="images/automl-banner.png" alt="AutoML Platform home page" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+        <h3><a href="https://automl-voidcoders.vercel.app" target="_blank" rel="noopener noreferrer">AutoML Platform ↗</a></h3>
+        <p>Upload data, and it trains and picks a machine learning model for you. <a href="https://github.com/Gowthamone7/Automl" target="_blank" rel="noopener noreferrer">Code</a></p>
+        <div class="tags"><span class="st">🟢 Live demo</span><span class="st team">👥 Team</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">PostgreSQL</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <div class="thumb" style="padding:0"><img src="images/scrum-sprint.gif" alt="Agentic Scrum Manager sprint demo" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+        <h3><a href="https://github.com/Gowthamone7/Agile_Scrum_Master" target="_blank" rel="noopener noreferrer">Agentic Scrum Manager ↗</a></h3>
+        <p>An AI project manager that plans sprints and suggests who should do what, cutting manual task assignment by 30%.</p>
+        <div class="tags"><span class="st team">👥 Team</span><span class="tag">Next.js</span><span class="tag">pgvector</span><span class="tag">Supabase</span><span class="tag">Agentic AI</span></div>
+      </article>
+      <article class="card reveal tilt">
+        <div class="thumb code" role="img" aria-label="Illustrative REST Assured test">given()
+ .when().<i>get</i>("/users/2")
+ .then().statusCode(200)
+ .body("data.id", equalTo(2));
+<i>GET POST PUT PATCH DELETE</i></div>
+        <h3><a href="https://github.com/Gowthamone7/RestAssuredAPI-Project" target="_blank" rel="noopener noreferrer">REST Assured API Tests ↗</a></h3>
+        <p>Automated tests that check an API’s GET, POST, PUT, PATCH and DELETE calls and validate the responses.</p>
+        <div class="tags"><span class="st gh">💻 On GitHub</span><span class="tag">Java</span><span class="tag">TestNG</span><span class="tag">Maven</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="reveal"><span>Education &amp; highlights</span></h2>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="thumb" style="background:var(--green);height:90px">🎓</div>
+        <h3>B.Tech, Computer Science</h3>
+        <p>REVA University, Bengaluru. Expected May 2027, CGPA 7.5/10. Class XII 87.5%, Class X 92.16%.</p>
+        <div class="tags"><span class="tag">DSA</span><span class="tag">DBMS</span><span class="tag">OOD</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb" style="background:var(--blue);height:90px">📜</div>
+        <h3>Java Full Stack Workshop</h3>
+        <p>REVA University. Enterprise Java, Spring Boot microservices, REST API design and full-stack patterns.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb" style="background:var(--yellow);height:90px">🏆</div>
+        <h3>Hackathons &amp; Agile</h3>
+        <p>Built prototypes in 2 university hackathons under tight deadlines. Ran sprint planning and stand-ups in team projects using Git and GitHub.</p>
+        <div class="tags"><span class="tag">Scrum</span><span class="tag">Teamwork</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="reveal"><span>About me</span></h2>
+    <div class="about">
+      <div class="reveal">
+        <div class="me"><img src="images/gowtham.jpg" alt="Gowtham KC" width="180" height="180" loading="lazy"><b>👋 Hi!</b></div>
+        <p style="font-size:1.15rem">I’m a final-year CSE student at REVA University and a backend developer at heart: Java, Spring Boot, REST APIs and SQL. Lately I’m exploring AI-driven automation testing and software quality engineering, and learning test frameworks, API testing and scalable architecture. Ask me about Java, SQL, REST APIs or backend. I’m open to collaborating on AI-driven testing, backend engineering and automation.</p>
+        <div class="skills" id="skills"></div>
+        <h3 style="margin:24px 0 10px">Tools I use</h3>
+        <div class="skills" id="tools"></div>
+      </div>
+      <div class="term reveal" id="terminal">
+        <div class="term-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp; secret-terminal</div>
+        <div class="term-body" id="out">Type "help" and hit enter 👇
+</div>
+        <div class="term-in"><span>$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="Terminal input"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="reveal"><span>Say hi</span></h2>
+    <p class="big reveal">kcgowtham17@gmail.com</p>
+    <div class="cta reveal" style="justify-content:center">
+      <a class="btn pink" href="mailto:kcgowtham17@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/gowthamone7" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/gowthamone7" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </section>
+  <footer>Built with too much coffee ☕ · © <span id="yr"></span> Gowtham KC</footer>
+</div>
+
+<script>
+// marquee + skills
+var words=["JAVA","★","SPRING BOOT","★","AI TESTING","★","PLAYWRIGHT","★","PYTHON","★","TYPESCRIPT","★","OPEN TO WORK","★"];
+var m=document.getElementById("mq"),s=words.join(" ")+" ";
+m.textContent=s+s+s+s;
+["Java","Python","TypeScript","JavaScript","Spring Boot","Hibernate","REST APIs","JWT","SQL","PostgreSQL","MySQL","pgvector"].forEach(function(t){var e=document.createElement("span");e.className="tag";e.textContent=t;document.getElementById("skills").appendChild(e)});
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+// theme
+var root=document.documentElement,tb=document.getElementById("theme");
+function dark(){var t=root.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function paint(){tb.textContent=dark()?"☀️":"🌙"}
+try{var sv=localStorage.getItem("theme");if(sv)root.setAttribute("data-theme",sv)}catch(e){}
+paint();
+tb.onclick=function(){var n=dark()?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}paint()};
+
+// cursor
+var cur=document.getElementById("cur");
+addEventListener("pointermove",function(e){cur.style.transform="translate("+(e.clientX-11)+"px,"+(e.clientY-11)+"px)"});
+document.querySelectorAll("a,button,.sticker,.card").forEach(function(el){el.addEventListener("pointerenter",function(){cur.classList.add("big")});el.addEventListener("pointerleave",function(){cur.classList.remove("big")})});
+
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+// card tilt
+document.querySelectorAll(".tilt").forEach(function(c){
+  c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(700px) rotateY("+x*10+"deg) rotateX("+-y*10+"deg) translateY(-4px)"});
+  c.addEventListener("pointerleave",function(){c.style.transform=""});
+});
+
+// draggable stickers
+document.querySelectorAll(".sticker").forEach(function(el){
+  var sx,sy,ox,oy,on=false;
+  el.addEventListener("pointerdown",function(e){on=true;el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;el.style.right="auto";el.style.left=ox+"px";el.style.top=oy+"px"});
+  el.addEventListener("pointermove",function(e){if(!on)return;el.style.left=ox+e.clientX-sx+"px";el.style.top=oy+e.clientY-sy+"px"});
+  el.addEventListener("pointerup",function(){on=false});
+});
+
+// terminal
+var out=document.getElementById("out"),inp=document.getElementById("in");
+var cmds={
+  help:"Commands: whoami, about, skills, projects, joke, hire, clear",
+  whoami:"gowtham_kc // CSE student @ REVA University",
+  about:"Backend dev + AI automation testing + full stack. Shipping projects, one commit at a time.",
+  skills:"Java · Spring Boot · Python · TypeScript · SQL · Playwright · Selenium",
+  projects:"Scroll up! Seven projects are waiting.",
+  joke:"Why do devs prefer dark mode? Because light attracts bugs 🐛",
+  hire:"Opening mail… just kidding, use the Hire me button 😉"
+};
+inp.addEventListener("keydown",function(e){
+  if(e.key!=="Enter")return;
+  var v=inp.value.trim().toLowerCase();inp.value="";
+  if(v==="clear"){out.textContent="";return}
+  out.textContent+="$ "+v+"\n"+(cmds[v]||(v?"command not found: "+v+" (try help)":""))+"\n";
+  out.scrollTop=out.scrollHeight;
+});
+</script>
+<script>
+// rotator + tools
+(function(){
+  var tl=document.getElementById("tools");
+  ["Git","GitHub","Postman","Maven","Docker","Jenkins","Playwright","Selenium","Supabase","Vercel"].forEach(function(t){var e=document.createElement("span");e.className="tag";e.textContent=t;tl.appendChild(e)});
+  var p=["building Spring Boot APIs","testing with Playwright and Selenium","exploring RAG and agentic AI","looking for my first SDE role"],i=0,el=document.getElementById("rot");
+  if(!el||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  setInterval(function(){el.style.opacity=0;setTimeout(function(){i=(i+1)%p.length;el.textContent=p[i];el.style.opacity=1},300)},2600);
+})();
+// 3D hero
+(function(){
+  if(!window.THREE||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=document.getElementById("hero3d"),r;
+  try{r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=7;
+  sc.add(new THREE.AmbientLight(0xffffff,.8));
+  var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(3,4,5);sc.add(dl);
+  var g=new THREE.Group();sc.add(g);
+  var cols=[0xff6bb5,0xffd23f,0x5ac8fa,0x7ae582],pos=[[0,0,0],[1.9,1.2,-1],[-1.9,-1,-.5],[1.6,-1.6,.5]];
+  var geos=[new THREE.IcosahedronGeometry(1.1,0),new THREE.TorusKnotGeometry(.6,.2,80,12),new THREE.OctahedronGeometry(.7),new THREE.TorusGeometry(.6,.22,12,32)];
+  var ms=geos.map(function(ge,i){
+    var m=new THREE.Mesh(ge,new THREE.MeshStandardMaterial({color:cols[i],flatShading:true,roughness:.5}));
+    if(i===0||i===2)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(ge),new THREE.LineBasicMaterial({color:0x161616})));
+    m.position.set(pos[i][0],pos[i][1],pos[i][2]);g.add(m);return m});
+  function rs(){var w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  rs();addEventListener("resize",rs);
+  var tx=0,ty=0,vis=true;
+  addEventListener("pointermove",function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(c);
+  var t0=performance.now();
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(!vis||document.hidden)return;
+    var t=(performance.now()-t0)/1000;
+    g.rotation.y+=(tx*1.2-g.rotation.y)*.05;g.rotation.x+=(ty*.8-g.rotation.x)*.05;
+    ms.forEach(function(m,i){m.rotation.x=t*.4+i;m.rotation.y=t*.5+i;m.position.y=pos[i][1]+Math.sin(t+i*1.7)*.25});
+    r.render(sc,cam);
+  })();
+})();
+</script>
+</body>
+</html>
